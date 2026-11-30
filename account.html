@@ -16,19 +16,19 @@ a{color:var(--red2)}
 header{display:flex;align-items:center;gap:20px;height:64px;padding:0 20px;background:rgba(0,0,0,.86);border-bottom:1px solid var(--line)}
 .back{margin-left:auto;color:var(--mut);text-decoration:none;font-size:14px;font-weight:500;display:flex;align-items:center;gap:6px}
 .back:hover{color:var(--text)}
-.logo{display:flex;align-items:center;gap:9px;font:700 20px Roboto;white-space:nowrap;text-decoration:none;color:var(--text)}.logo b{color:var(--red2)}
+.logo{display:flex;align-items:center;gap:9px;font:700 20px Roboto,system-ui,sans-serif;white-space:nowrap;text-decoration:none;color:var(--text)}.logo b{color:var(--red2)}
 .wrap{max-width:420px;margin:60px auto;padding:0 20px}
 h1{font-size:28px;margin:0 0 6px}h1 em{font-style:normal;color:var(--red2)}
 .sub{color:var(--mut);margin:0 0 24px}
 .box{background:linear-gradient(180deg,var(--card),#09090b);border:1px solid var(--line);border-radius:16px;padding:24px}
 .tabs{display:flex;gap:6px;margin-bottom:18px}
-.tabs button{flex:1;padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--card2);color:var(--text);font:600 13px Roboto;cursor:pointer}
+.tabs button{flex:1;padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--card2);color:var(--text);font:600 13px Roboto,system-ui,sans-serif;cursor:pointer}
 .tabs button.on{background:var(--red);border-color:var(--red)}
 input{width:100%;background:#0e0f13;color:var(--text);border:1px solid #323743;border-radius:8px;padding:11px 12px;font:inherit;margin-bottom:10px}
 input:focus{outline:none;border-color:var(--red2);box-shadow:0 0 0 3px rgba(214,64,42,.18)}
-button.go{width:100%;padding:12px;border-radius:8px;border:1px solid var(--red);background:var(--red);color:#fff;font:700 14px Roboto;cursor:pointer}
+button.go{width:100%;padding:12px;border-radius:8px;border:1px solid var(--red);background:var(--red);color:#fff;font:700 14px Roboto,system-ui,sans-serif;cursor:pointer}
 button.go:hover{background:var(--red2)}
-button.plain{width:100%;padding:11px;border-radius:8px;border:1px solid #323743;background:var(--card2);color:var(--text);font:600 13px Roboto;cursor:pointer}
+button.plain{width:100%;padding:11px;border-radius:8px;border:1px solid #323743;background:var(--card2);color:var(--text);font:600 13px Roboto,system-ui,sans-serif;cursor:pointer}
 a.go{display:block;text-align:center;text-decoration:none;box-sizing:border-box}
 #msg,#msg2{min-height:20px;margin-top:10px;font-size:13.5px}
 .hint{color:var(--mut);font-size:12.5px;margin-top:16px;text-align:center}
@@ -85,9 +85,9 @@ async function doLogin(){const m=$("msg");m.textContent="signing in...";
 // ---- signed in: manage your account (status, download link, change password, log out)
 function renderManage(d){
  $("pageSub").textContent="Manage your Cutex account.";
- const T={trial:["ok",'<span class="material-symbols-rounded">redeem</span> Free trial'],active:["ok",'<span class="material-symbols-rounded">check_circle</span> Subscribed'],trial_over:["bad",'<span class="material-symbols-rounded">cancel</span> Trial ended'],expired:["bad",'<span class="material-symbols-rounded">cancel</span> Subscription ended']}[d.state]||["ok",d.state];
+ const T={trial:["ok",'<span class="material-symbols-rounded">redeem</span> Free trial'],active:["ok",'<span class="material-symbols-rounded">check_circle</span> Cutex Pro'],trial_over:["bad",'<span class="material-symbols-rounded">cancel</span> Trial ended'],expired:["bad",'<span class="material-symbols-rounded">cancel</span> Access ended']}[d.state]||["ok",d.state];
  $("box").innerHTML=`<span class="st ${T[0]}">${T[1]}</span><p class="sub" style="margin:0 0 18px">${esc(d.email)}${d.days_left!=null?` · ${d.days_left} day${d.days_left==1?"":"s"} left`:""}</p>
-  <a class="go btn-like" href="download.html" style="display:block;padding:12px;border-radius:8px;border:1px solid var(--red);background:var(--red);color:#fff;font:700 14px Roboto;margin-bottom:10px"><span class="material-symbols-rounded">download</span> Go to Download page</a>
+  <a class="go btn-like" href="download.html" style="display:block;padding:12px;border-radius:8px;border:1px solid var(--red);background:var(--red);color:#fff;font:700 14px Roboto,system-ui,sans-serif;margin-bottom:10px"><span class="material-symbols-rounded">download</span> Go to Download page</a>
   <details><summary>Change password</summary>
    <input id="cur" type="password" placeholder="current password" autocomplete="current-password" style="margin-top:10px">
    <input id="new1" type="password" placeholder="new password (min. 8 characters)" autocomplete="new-password">
